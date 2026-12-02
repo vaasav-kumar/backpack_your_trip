@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { FirebaseAnalytics } from "@/components/FirebaseAnalytics";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import {
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body id="top">
         <JsonLd data={organizationJsonLd()} />
+        <FirebaseAnalytics />
         {/* Exposes lib/site.ts to script.js (contact details + enquiry form inbox). */}
         <Script id="site-config" strategy="beforeInteractive">
           {`window.SITE_CONFIG = ${JSON.stringify(SITE)};`}
