@@ -14,7 +14,18 @@ python3 -m http.server 8080
 
 Then open [http://localhost:8080](http://localhost:8080).
 
-Or open `index.html` directly in a browser.
+Serve the folder over HTTP rather than opening `index.html` from disk: the hero's
+animated 3D scene loads as an ES module, which browsers block on `file://`. If it
+cannot start (or WebGL is unavailable) the hero falls back to its photograph.
+
+## Hero scene
+
+The home hero background is ThreeUI's `TempleNightScene` (`temple-night`, Three.js r149).
+
+- `vendor/temple-night/templeNightRenderer.js` — registered renderer source, unmodified
+- `vendor/three.module.js` — three r149, resolved through the import map in `index.html`
+- `temple-night-hero.js` — vanilla port of the scene's React wrapper (render loop, resize, pointer, visibility)
+- Scene CSS lives in `styles.css` under "ThreeUI Temple Night scene"
 
 ## Deploy on Vercel
 
