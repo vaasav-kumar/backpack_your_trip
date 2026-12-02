@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "Sri Lanka Slow Travel Vacation Planner | Trip Itinerary Tips | BackpackYourTrip",
+    { absolute: "Sri Lanka Slow Travel Vacation Planner | Trip Itinerary Tips | BackpackYourTrip" },
   description:
     "Plan a slower Sri Lanka vacation — coast, hills and culture without cramming the map. Trip itinerary tips for a holiday with room to linger.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/blog-sri-lanka-slow.html",
+    canonical: "https://backpackyourtrip.com/blog-sri-lanka-slow",
   },
   openGraph: {
     type: "article",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/blog-sri-lanka-slow.html",
+    url: "https://backpackyourtrip.com/blog-sri-lanka-slow",
     title:
       "Sri Lanka Slow Travel Vacation Planner | Trip Itinerary Tips | BackpackYourTrip",
     description:

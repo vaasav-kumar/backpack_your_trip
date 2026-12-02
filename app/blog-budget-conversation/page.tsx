@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Travel Budget Planning Tips Most Sites Skip | BackpackYourTrip",
+  title: { absolute: "Travel Budget Planning Tips Most Sites Skip | BackpackYourTrip" },
   description:
     "Vacation and trip budget planning tips: a useful travel budget is trade-offs, not one number. Name them early to make holiday booking decisions easier.",
   keywords:
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/blog-budget-conversation.html",
+    canonical: "https://backpackyourtrip.com/blog-budget-conversation",
   },
   openGraph: {
     type: "article",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/blog-budget-conversation.html",
+    url: "https://backpackyourtrip.com/blog-budget-conversation",
     title: "Travel Budget Planning Tips Most Sites Skip | BackpackYourTrip",
     description:
       "Vacation and trip budget planning tips: a useful travel budget is trade-offs, not one number. Name them early to make holiday booking decisions easier.",

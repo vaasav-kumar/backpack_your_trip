@@ -1,57 +1,28 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TempleNightHero } from "@/components/TempleNightHero";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  homePageJsonLd,
+  pageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "BackpackYourTrip | Vacation Planner & Custom Trip Itineraries",
-  description: null,
-  keywords: null,
-  authors: [
-    {
-      name: "BackpackYourTrip",
-    },
-  ],
-  robots: null,
-  alternates: {
-    canonical: "https://backpackyourtrip.com/",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "BackpackYourTrip",
-    locale: "en_IN",
-    url: "https://backpackyourtrip.com/",
-    title: null,
-    description: null,
-    images: [
-      {
-        url: null,
-        alt: null,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: null,
-    description: null,
-    images: [
-      {
-        url: null,
-        alt: null,
-      },
-    ],
-  },
-};
+  description: SITE_DESCRIPTION,
+  path: "/",
+  keywords: SITE_KEYWORDS,
+  image: DEFAULT_OG_IMAGE,
+});
 
 export default function Page() {
   return (
     <>
-      <link
-        rel="describedby"
-        href="https://backpackyourtrip.com/llms.txt"
-        type="text/plain"
-        title="LLM site summary"
-      />
+      <JsonLd data={homePageJsonLd()} />
       <a className="skip-link" href="#intro">
         Skip to content
       </a>{" "}

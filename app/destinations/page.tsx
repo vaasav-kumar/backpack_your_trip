@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Travel Destinations | Trip & Vacation Inspiration | BackpackYourTrip",
+  title: { absolute: "Travel Destinations | Trip & Vacation Inspiration | BackpackYourTrip" },
   description:
     "Explore trip and vacation destinations — Japan, South Korea, Sri Lanka, Bali, Thailand, Vietnam, Europe, Oman, India and more. Inspiration for your next personalised itinerary.",
   keywords:
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/destinations.html",
+    canonical: "https://backpackyourtrip.com/destinations",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/destinations.html",
+    url: "https://backpackyourtrip.com/destinations",
     title:
       "Travel Destinations | Trip & Vacation Inspiration | BackpackYourTrip",
     description:

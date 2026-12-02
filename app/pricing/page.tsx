@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "Trip Planning Pricing | Vacation Planner Fees from ₹5,000 | BackpackYourTrip",
+    { absolute: "Trip Planning Pricing | Vacation Planner Fees from ₹5,000 | BackpackYourTrip" },
   description:
     "Affordable vacation and trip planning fees from ₹5,000. Free consultation and first call. Pay for a personalised holiday plan — not a costly tour package.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/pricing.html",
+    canonical: "https://backpackyourtrip.com/pricing",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/pricing.html",
+    url: "https://backpackyourtrip.com/pricing",
     title:
       "Trip Planning Pricing | Vacation Planner Fees from ₹5,000 | BackpackYourTrip",
     description:

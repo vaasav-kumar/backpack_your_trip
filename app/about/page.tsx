@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "About Us | Travel & Vacation Planning Studio | BackpackYourTrip",
+  title: { absolute: "About Us | Travel & Vacation Planning Studio | BackpackYourTrip" },
   description:
     "Meet BackpackYourTrip — a travel and vacation planning studio for independent travellers. Personalised itineraries, trip research and holiday planning support. You book and travel.",
   keywords:
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/about.html",
+    canonical: "https://backpackyourtrip.com/about",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/about.html",
+    url: "https://backpackyourtrip.com/about",
     title: "About Us | Travel & Vacation Planning Studio | BackpackYourTrip",
     description:
       "Meet BackpackYourTrip — a travel and vacation planning studio for independent travellers. Personalised itineraries, trip research and holiday planning support. You book and travel.",

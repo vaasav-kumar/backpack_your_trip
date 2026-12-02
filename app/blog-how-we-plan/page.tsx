@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "How We Build a Personalised Trip Itinerary | Vacation Planner | BackpackYourTrip",
+    { absolute: "How We Build a Personalised Trip Itinerary | Vacation Planner | BackpackYourTrip" },
   description:
     "Inside our vacation planner process: from your brief to a day-by-day trip itinerary — research, route logic and stay choices that shape every holiday plan.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/blog-how-we-plan.html",
+    canonical: "https://backpackyourtrip.com/blog-how-we-plan",
   },
   openGraph: {
     type: "article",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/blog-how-we-plan.html",
+    url: "https://backpackyourtrip.com/blog-how-we-plan",
     title:
       "How We Build a Personalised Trip Itinerary | Vacation Planner | BackpackYourTrip",
     description:

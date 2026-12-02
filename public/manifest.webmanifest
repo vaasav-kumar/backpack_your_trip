@@ -1,0 +1,27 @@
+{
+  "name": "BackpackYourTrip",
+  "short_name": "BackpackYourTrip",
+  "description": "Personalised vacation planner and custom trip itineraries for independent travellers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#173D32",
+  "theme_color": "#173D32",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/assets/favicon-32.png?v=2",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicon.png?v=2",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png?v=2",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

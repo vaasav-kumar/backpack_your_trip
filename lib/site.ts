@@ -3,6 +3,7 @@
 export const SITE = {
   brand: "BackpackYourTrip",
   tagline: "You Dream. We Plan. You Travel.",
+  url: "https://backpackyourtrip.com",
   email: "backpackyourtrip@gmail.com",
   phoneDisplay: "+91 8610546126",
   phoneTel: "+918610546126",

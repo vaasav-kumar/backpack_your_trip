@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "Who It's For | Couples, Families & Solo Trip Planning | BackpackYourTrip",
+    { absolute: "Who It's For | Couples, Families & Solo Trip Planning | BackpackYourTrip" },
   description:
     "Vacation and trip planning for couples, honeymooners, friends, families, solo travellers and first-time international travellers who want a personalised holiday itinerary.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/who.html",
+    canonical: "https://backpackyourtrip.com/who",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/who.html",
+    url: "https://backpackyourtrip.com/who",
     title:
       "Who It's For | Couples, Families & Solo Trip Planning | BackpackYourTrip",
     description:

@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "Japan Trip Planner for First Timers | Vacation Itinerary Tips | BackpackYourTrip",
+    { absolute: "Japan Trip Planner for First Timers | Vacation Itinerary Tips | BackpackYourTrip" },
   description:
     "First-time Japan trip planner tips: Tokyo, Kyoto and beyond without burnout — pacing, rail passes and the vacation choices that matter most.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/blog-japan-first-timer.html",
+    canonical: "https://backpackyourtrip.com/blog-japan-first-timer",
   },
   openGraph: {
     type: "article",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/blog-japan-first-timer.html",
+    url: "https://backpackyourtrip.com/blog-japan-first-timer",
     title:
       "Japan Trip Planner for First Timers | Vacation Itinerary Tips | BackpackYourTrip",
     description:

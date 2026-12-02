@@ -1,57 +1,70 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
+import { faqPageJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const FAQ_ITEMS = [
+  {
+    question: "Do you book flights, hotels or attraction tickets?",
+    answer:
+      "No. BackpackYourTrip provides research, planning and itinerary guidance. You make all bookings independently — flights, stays, transport and tickets remain in your control.",
+  },
+  {
+    question: "Do you sell tour packages?",
+    answer:
+      "No. We do not sell fixed tour packages or group tours. Every itinerary is personalised around your preferences, interests and budget.",
+  },
+  {
+    question: "What exactly do I receive?",
+    answer:
+      "A customised day-wise travel itinerary with destination and route planning, stay and area recommendations, attractions and experiences, transport guidance, budget tips, apps to download, packing lists, eSIM/SIM/roaming guidance and forex tips.",
+  },
+  {
+    question: "Do you help with apps and packing?",
+    answer:
+      "Yes. With your plan we share destination-specific apps worth downloading and a practical packing list based on climate, season and your itinerary.",
+  },
+  {
+    question: "Do you cover data plans and forex?",
+    answer:
+      "Yes. We share tips on eSIM, local SIM and roaming options for your destination, plus practical forex guidance.",
+  },
+  {
+    question: "Who is this service for?",
+    answer:
+      "Couples and honeymooners, friends and groups, families, solo travellers, first-time international travellers and budget-conscious independent travellers who want a thoughtful plan without handing over booking control.",
+  },
+  {
+    question: "Can you plan for any destination?",
+    answer:
+      "We plan for a wide range of destinations including South Korea, Japan, Thailand, Vietnam, Europe, Oman, India and more.",
+  },
+  {
+    question: "How does the process start?",
+    answer:
+      "Fill in the enquiry form with your travel ideas, dates, group size and budget. We'll review your details and get in touch to understand your preferences before designing your plan.",
+  },
+  {
+    question: "Will the itinerary be flexible?",
+    answer:
+      "Yes. Plans are designed to feel personal and usable — with a clear structure you can follow, and enough flexibility to adjust as you travel.",
+  },
+];
+
+export const metadata: Metadata = pageMetadata({
   title:
     "Travel Planning FAQ | Trip & Vacation Planner Questions | BackpackYourTrip",
   description:
     "FAQ on vacation planning, custom itineraries, bookings, tour packages vs independent travel, who we plan for, destinations and how to start your trip plan.",
+  path: "/faq",
   keywords:
     "vacation planner, trip planner, travel planner, holiday planner, custom itinerary, personalised travel planning, trip planning service, vacation itinerary, travel itinerary planner, backpack your trip, BackpackYourTrip, travel planning FAQ, itinerary questions, trip planner help, vacation planning questions",
-  authors: [
-    {
-      name: "BackpackYourTrip",
-    },
-  ],
-  robots:
-    "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-  alternates: {
-    canonical: "https://backpackyourtrip.com/faq.html",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "BackpackYourTrip",
-    locale: "en_IN",
-    url: "https://backpackyourtrip.com/faq.html",
-    title:
-      "Travel Planning FAQ | Trip & Vacation Planner Questions | BackpackYourTrip",
-    description:
-      "FAQ on vacation planning, custom itineraries, bookings, tour packages vs independent travel, who we plan for, destinations and how to start your trip plan.",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
-        alt: "Scenic mountain road winding through a dramatic landscape",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Travel Planning FAQ | Trip & Vacation Planner Questions | BackpackYourTrip",
-    description:
-      "FAQ on vacation planning, custom itineraries, bookings, tour packages vs independent travel, who we plan for, destinations and how to start your trip plan.",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
-        alt: "Scenic mountain road winding through a dramatic landscape",
-      },
-    ],
-  },
-};
+});
 
 export default function Page() {
   return (
     <>
+      <JsonLd data={faqPageJsonLd(FAQ_ITEMS)} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>{" "}

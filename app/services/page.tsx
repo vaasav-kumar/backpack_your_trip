@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "Travel Planning Services | Custom Itineraries & Trip Plans | BackpackYourTrip",
+    { absolute: "Travel Planning Services | Custom Itineraries & Trip Plans | BackpackYourTrip" },
   description:
     "Vacation and trip planning services: personalised itinerary design, destination & route planning, stay recommendations, attractions, transport guidance, budget tips and travel prep.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/services.html",
+    canonical: "https://backpackyourtrip.com/services",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/services.html",
+    url: "https://backpackyourtrip.com/services",
     title:
       "Travel Planning Services | Custom Itineraries & Trip Plans | BackpackYourTrip",
     description:

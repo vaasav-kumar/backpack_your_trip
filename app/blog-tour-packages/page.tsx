@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "You Don't Need a Tour Package to Travel Well | Custom Trip Planner | BackpackYourTrip",
+    { absolute: "You Don't Need a Tour Package to Travel Well | Custom Trip Planner | BackpackYourTrip" },
   description:
     "Tour packages vs personalised vacation planning — how a custom trip itinerary gives independent travellers freedom, structure and control over their holiday.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/blog-tour-packages.html",
+    canonical: "https://backpackyourtrip.com/blog-tour-packages",
   },
   openGraph: {
     type: "article",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/blog-tour-packages.html",
+    url: "https://backpackyourtrip.com/blog-tour-packages",
     title:
       "You Don't Need a Tour Package to Travel Well | Custom Trip Planner | BackpackYourTrip",
     description:

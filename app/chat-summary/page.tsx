@@ -4,7 +4,7 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   title:
-    "Share Group Chat Trip Summary | Vacation Planner Intake | BackpackYourTrip",
+    { absolute: "Share Group Chat Trip Summary | Vacation Planner Intake | BackpackYourTrip" },
   description:
     "Upload a WhatsApp group chat export, generate a trip-planning summary, and share it with BackpackYourTrip to start your vacation itinerary.",
   keywords:
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/chat-summary.html",
+    canonical: "https://backpackyourtrip.com/chat-summary",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/chat-summary.html",
+    url: "https://backpackyourtrip.com/chat-summary",
     title:
       "Share Group Chat Trip Summary | Vacation Planner Intake | BackpackYourTrip",
     description:

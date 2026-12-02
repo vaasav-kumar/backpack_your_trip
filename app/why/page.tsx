@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "Why Choose Our Vacation Planner | Personalised Trip Planning | BackpackYourTrip",
+    { absolute: "Why Choose Our Vacation Planner | Personalised Trip Planning | BackpackYourTrip" },
   description:
     "Why BackpackYourTrip for vacation and trip planning: flexible travel, independent bookings, smarter research and budget-conscious holiday itineraries — not rigid tour packages.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/why.html",
+    canonical: "https://backpackyourtrip.com/why",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/why.html",
+    url: "https://backpackyourtrip.com/why",
     title:
       "Why Choose Our Vacation Planner | Personalised Trip Planning | BackpackYourTrip",
     description:

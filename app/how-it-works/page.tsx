@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "How Trip Planning Works | Vacation Planner Process | BackpackYourTrip",
+    { absolute: "How Trip Planning Works | Vacation Planner Process | BackpackYourTrip" },
   description:
     "How our vacation planner works in three steps: share your travel dreams, we design your custom trip itinerary, then you book and travel independently.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/how-it-works.html",
+    canonical: "https://backpackyourtrip.com/how-it-works",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/how-it-works.html",
+    url: "https://backpackyourtrip.com/how-it-works",
     title:
       "How Trip Planning Works | Vacation Planner Process | BackpackYourTrip",
     description:

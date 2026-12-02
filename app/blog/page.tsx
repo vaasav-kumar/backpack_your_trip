@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title:
-    "Travel Blog | Trip Planning Tips & Vacation Guides | BackpackYourTrip",
+    { absolute: "Travel Blog | Trip Planning Tips & Vacation Guides | BackpackYourTrip" },
   description:
     "Travel and vacation planning tips — custom itinerary craft, trip budgets, destination guides and how to holiday independently with a plan that fits you.",
   keywords:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   robots:
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
-    canonical: "https://backpackyourtrip.com/blog.html",
+    canonical: "https://backpackyourtrip.com/blog",
   },
   openGraph: {
     type: "website",
     siteName: "BackpackYourTrip",
     locale: "en_IN",
-    url: "https://backpackyourtrip.com/blog.html",
+    url: "https://backpackyourtrip.com/blog",
     title:
       "Travel Blog | Trip Planning Tips & Vacation Guides | BackpackYourTrip",
     description:
