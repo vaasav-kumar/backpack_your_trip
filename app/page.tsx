@@ -2116,31 +2116,45 @@ export default function Page() {
                 className="form-success"
                 id="form-success"
                 hidden
-                tabIndex={-1}
+                aria-hidden="true"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="form-success-title"
               >
-                {" "}
-                <div className="success-mark" aria-hidden="true">
-                  {" "}
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
+                <div className="form-success-dialog" tabIndex={-1}>
+                  <button
+                    className="form-success-close"
+                    type="button"
+                    data-close-success
+                    aria-label="Close"
                   >
-                    {" "}
-                    <path d="M20 6 9 17l-5-5"></path>{" "}
-                  </svg>{" "}
-                </div>{" "}
-                <h3>Thanks — your enquiry is on its way.</h3>{" "}
-                <p>
-                  {" "}
-                  We've received your details and will follow up by email or
-                  WhatsApp shortly.{" "}
-                </p>{" "}
-                <button className="btn btn-ghost" type="button" data-reset-form>
-                  {" "}
-                  Send another enquiry{" "}
-                </button>{" "}
+                    ×
+                  </button>
+                  <div className="success-mark" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  </div>
+                  <h3 id="form-success-title">
+                    Thanks — your enquiry is on its way.
+                  </h3>
+                  <p>
+                    We&apos;ve received your details and will follow up by email
+                    or WhatsApp shortly.
+                  </p>
+                  <button
+                    className="btn btn-primary"
+                    type="button"
+                    data-close-success
+                  >
+                    Close
+                  </button>
+                </div>
               </div>{" "}
             </div>{" "}
           </div>{" "}

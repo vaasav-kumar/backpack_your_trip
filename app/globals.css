@@ -194,15 +194,13 @@ ol {
 }
 
 .intro .btn-ghost,
-.about-copy .btn-ghost,
-.form-success .btn-ghost {
+.about-copy .btn-ghost {
   color: var(--forest);
   border-color: var(--line-strong);
 }
 
 .intro .btn-ghost:hover,
-.about-copy .btn-ghost:hover,
-.form-success .btn-ghost:hover {
+.about-copy .btn-ghost:hover {
   background: var(--sand);
 }
 
@@ -1902,9 +1900,65 @@ ol {
   cursor: wait;
 }
 
+.form-success[hidden] {
+  display: none !important;
+}
+
 .form-success {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(15, 32, 27, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.form-success-dialog {
+  position: relative;
+  width: min(100%, 26rem);
   text-align: center;
-  padding: 2rem 0.5rem;
+  padding: 2rem 1.5rem 1.6rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow);
+  animation: form-success-in 0.22s ease both;
+}
+
+@keyframes form-success-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.form-success-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.form-success-close:hover,
+.form-success-close:focus-visible {
+  color: var(--forest);
+  background: var(--sand);
+  outline: none;
 }
 
 .success-mark {
@@ -1930,6 +1984,10 @@ ol {
 .form-success p {
   color: var(--muted);
   margin-bottom: 1.5rem;
+}
+
+body.has-success-popup {
+  overflow: hidden;
 }
 
 /* Footer */

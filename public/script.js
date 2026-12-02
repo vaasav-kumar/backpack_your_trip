@@ -168,14 +168,17 @@
     }, true);
   }
 
-  /* Enquiry form — validate, email via FormSubmit, show success/error */
+  /* Enquiry form — validate, email via FormSubmit, reset + success popup */
   const form = document.getElementById("enquiry-form");
   const success = document.getElementById("form-success");
   const formStatus = document.getElementById("form-status");
-  const resetBtn = document.querySelector("[data-reset-form]");
+  const closeSuccessBtns = success
+    ? success.querySelectorAll("[data-close-success]")
+    : [];
   const submitBtn = form?.querySelector('button[type="submit"]');
   const submitLabel = submitBtn?.textContent || "Let's Plan My Trip";
   const inbox = config.email || "backpackyourtrip@gmail.com";
+  let lastFocus = null;
 
   const validators = {
     fullName: (v) => (v.trim().length >= 2 ? "" : "Please enter your full name."),
@@ -200,6 +203,10 @@
     if (!field || !error) return;
     field.classList.toggle("is-invalid", Boolean(message));
     error.textContent = message || "";
+  };
+
+  const clearErrors = () => {
+    Object.keys(validators).forEach((name) => setError(name, ""));
   };
 
   const setFormStatus = (message, tone = "") => {
@@ -254,12 +261,39 @@
     };
   };
 
-  const showSuccess = () => {
+  const resetForm = () => {
+    form.reset();
+    clearErrors();
     setFormStatus("");
-    form.hidden = true;
+  };
+
+  const closeSuccess = () => {
+    if (!success || success.hidden) return;
+    success.hidden = true;
+    success.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("has-success-popup");
+    document.removeEventListener("keydown", onSuccessKeydown);
+    (lastFocus || form?.querySelector("#fullName"))?.focus?.();
+    lastFocus = null;
+  };
+
+  const onSuccessKeydown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeSuccess();
+    }
+  };
+
+  const showSuccess = () => {
+    if (!form || !success) return;
+    resetForm();
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     success.hidden = false;
-    success.focus?.();
-    success.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    success.setAttribute("aria-hidden", "false");
+    document.body.classList.add("has-success-popup");
+    document.addEventListener("keydown", onSuccessKeydown);
+    const closeBtn = success.querySelector("[data-close-success].btn");
+    (closeBtn || success.querySelector(".form-success-dialog"))?.focus?.();
   };
 
   if (form && success) {
@@ -324,16 +358,13 @@
         setSubmitting(false);
       }
     });
-  }
 
-  if (resetBtn && form && success) {
-    resetBtn.addEventListener("click", () => {
-      form.reset();
-      Object.keys(validators).forEach((name) => setError(name, ""));
-      setFormStatus("");
-      success.hidden = true;
-      form.hidden = false;
-      form.querySelector("#fullName")?.focus();
+    closeSuccessBtns.forEach((btn) => {
+      btn.addEventListener("click", closeSuccess);
+    });
+
+    success.addEventListener("click", (e) => {
+      if (e.target === success) closeSuccess();
     });
   }
 })();
