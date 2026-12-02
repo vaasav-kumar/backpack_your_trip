@@ -6,51 +6,80 @@ Premium marketing site for **BackpackYourTrip** — a personalised travel itiner
 
 We research destinations and craft custom day-wise itineraries. Customers book flights, stays and tickets independently. We do not sell tour packages.
 
+## Stack
+
+- Next.js (App Router) exported as static HTML (`output: "export"`)
+- React + TypeScript
+- Three.js r149 for the home hero scene (ThreeUI `TempleNightScene`)
+
 ## Run locally
 
 ```bash
-python3 -m http.server 8080
+npm install
+npm run dev
 ```
 
-Then open [http://localhost:8080](http://localhost:8080).
+Then open [http://localhost:3000](http://localhost:3000).
 
-Serve the folder over HTTP rather than opening `index.html` from disk: the hero's
-animated 3D scene loads as an ES module, which browsers block on `file://`. If it
-cannot start (or WebGL is unavailable) the hero falls back to its photograph.
+## Build
+
+```bash
+npm run build
+```
+
+This writes the static site to `out/`. To preview that output locally, serve it with a
+clean-URL static server (for example `npx serve out`, which also resolves `/about` to
+`about/index.html`).
+
+## Project layout
+
+- `app/` — one folder per page (`app/about/page.tsx`, `app/pricing/page.tsx`, …); `app/layout.tsx` holds the document shell, metadata and the shared scripts; `app/globals.css` holds all styles
+- `components/SiteFooter.tsx` — the shared footer, used by every page
+- `components/TempleNightHero.tsx` — the home hero's animated 3D background
+- `lib/site.ts` — contact details (email, phone, WhatsApp, Instagram, address)
+- `lib/temple-night/templeNightRenderer.js` — ThreeUI renderer source, unmodified
+- `public/` — static assets served as-is (`assets/`, `script.js`, `chat-summary.js`, `robots.txt`, `sitemap.xml`, `llms.txt`)
+
+## Shared footer
+
+Edit `components/SiteFooter.tsx` once and every page updates. Pages render it with:
+
+```tsx
+import { SiteFooter } from "@/components/SiteFooter";
+// ...
+<SiteFooter />
+```
+
+## Configure contact details
+
+Edit `lib/site.ts`. The footer reads its contact details from there.
+
+Note: some page content still contains the contact values literally (contact-page cards, WhatsApp links in `app/contact/page.tsx`). `public/script.js` overwrites the `data-config` elements from `window.SITE_CONFIG` (which is generated from `lib/site.ts`) when the page loads, but the literal values remain in the HTML. Keep those in sync with `lib/site.ts` when you change them.
 
 ## Hero scene
 
 The home hero background is ThreeUI's `TempleNightScene` (`temple-night`, Three.js r149).
 
-- `vendor/temple-night/templeNightRenderer.js` — registered renderer source, unmodified
-- `vendor/three.module.js` — three r149, resolved through the import map in `index.html`
-- `temple-night-hero.js` — vanilla port of the scene's React wrapper (render loop, resize, pointer, visibility)
-- Scene CSS lives in `styles.css` under "ThreeUI Temple Night scene"
+- `lib/temple-night/templeNightRenderer.js` — registered renderer source, unmodified
+- `components/TempleNightHero.tsx` — client component that loads the renderer and runs the render loop (resize, pointer, visibility)
+- Scene CSS lives in `app/globals.css` under "ThreeUI Temple Night scene"
+
+If WebGL is unavailable, the hero falls back to its photograph.
 
 ## Deploy on Vercel
 
-Import this folder as a static project, or from the CLI:
+Import this folder as a project, or from the CLI:
 
 ```bash
 npx vercel
 ```
 
-`vercel.json` is included for clean URLs and basic security headers.
-
-## Configure contact details
-
-Edit `config.js` to set:
-
-- Email, phone display and `tel:` link
-- WhatsApp number (digits with country code) and default message
-- Instagram URL and handle
-- Address
-
-All CTAs and the floating WhatsApp button read from this file.
+`vercel.json` sets clean URLs and basic security and cache headers. Vercel detects the
+Next.js static export and builds it with `npm run build`.
 
 ## Form submissions
 
-The enquiry form uses **frontend validation** and a local success state only. Nothing is emailed or stored until you connect a backend or form service (e.g. Formspree, Basin, or your own API). Wire the submit handler in `script.js` when ready.
+The enquiry form uses **frontend validation** and a local success state only. Nothing is emailed or stored until you connect a backend or form service (e.g. Formspree, Basin, or your own API). Wire the submit handler in `public/script.js` when ready.
 
 ## Sections
 
