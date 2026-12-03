@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { PlanFeeFrom } from "@/components/PlanFeeFrom";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ThreeDPaper } from "@/components/ThreeDPaper";
 
 export const metadata: Metadata = {
   title:
@@ -123,20 +125,11 @@ export default function Page() {
                 into a tour package.{" "}
               </p>{" "}
             </header>{" "}
-            <div
-              className="price-highlight reveal"
-              aria-label="Starting planning fee"
-            >
-              {" "}
-              <p className="price-highlight-label">
-                Planning fee starts from
-              </p>{" "}
-              <p className="price-highlight-amount">₹5,000</p>{" "}
-              <p className="price-highlight-note">
-                Final fee depends on your trip — quoted after we understand the
-                plan.
-              </p>{" "}
-            </div>{" "}
+          </div>{" "}
+          <div className="container pricing-paper-stage reveal">
+            <div className="shader-frame">
+              <ThreeDPaper />
+            </div>
           </div>{" "}
         </section>{" "}
         <section
@@ -169,23 +162,6 @@ export default function Page() {
                 Book a free consultation
               </a>{" "}
             </div>{" "}
-            <aside
-              className="pricing-reassure reveal"
-              aria-label="Fee reassurance"
-            >
-              {" "}
-              <p className="pricing-reassure-kicker">
-                After destination is confirmed
-              </p>{" "}
-              <p className="pricing-reassure-line">
-                Charges apply — about the price of a breakfast.
-              </p>{" "}
-              <p className="pricing-reassure-body">
-                {" "}
-                No need to worry. You're paying for a usable day-wise plan, not
-                a full travel agency markup on every booking.{" "}
-              </p>{" "}
-            </aside>{" "}
           </div>{" "}
         </section>{" "}
         <section className="section" aria-labelledby="factors-title">
@@ -296,7 +272,7 @@ export default function Page() {
                 <p className="pricing-compare-label">
                   With BackpackYourTrip
                 </p>{" "}
-                <h3>Plan fee from ₹5,000 · you book the rest</h3>{" "}
+                <PlanFeeFrom suffix=" · you book the rest" />{" "}
                 <p>
                   {" "}
                   We design the itinerary — including apps, packing,
