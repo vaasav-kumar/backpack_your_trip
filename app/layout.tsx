@@ -103,7 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           title="LLM site summary"
         />
       </head>
-      <body id="top">
+      <body id="top" suppressHydrationWarning>
         <JsonLd data={organizationJsonLd()} />
         <FirebaseAnalytics />
         {/* Exposes lib/site.ts to script.js (contact details + enquiry form inbox). */}

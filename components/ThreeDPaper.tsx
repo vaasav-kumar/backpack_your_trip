@@ -10,7 +10,7 @@ export type ThreeDPaperProps = {
   style?: CSSProperties;
 };
 
-const SOURCE = "/three-d-paper/3d-pricing-site.html";
+const SOURCE = "/three-d-paper/3d-pricing-site.html?v=2";
 const TITLE = "3D Pricing";
 
 export function ThreeDPaper({ className = "", style }: ThreeDPaperProps) {
@@ -59,6 +59,7 @@ export function ThreeDPaper({ className = "", style }: ThreeDPaperProps) {
         overflow: "hidden",
         background: "transparent",
         pointerEvents: "auto",
+        touchAction: "pan-y",
         ...style,
       }}
     >
@@ -79,6 +80,7 @@ export function ThreeDPaper({ className = "", style }: ThreeDPaperProps) {
             background: "transparent",
             opacity: ready ? 1 : 0,
             pointerEvents: ready ? "auto" : "none",
+            touchAction: "pan-y",
             transition: "opacity 240ms ease-out",
           }}
         />

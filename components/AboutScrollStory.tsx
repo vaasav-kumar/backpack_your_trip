@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -103,7 +102,7 @@ function rocketPose(progress: number, compact: boolean) {
   const localT = scaled >= n ? 1 : clamp(scaled - i);
   const stage = STAGES[i];
   const x = stage.flyRight ? lerp(8, 92, localT) : lerp(92, 8, localT);
-  // Mobile: fly along the bottom band above Play/progress. Desktop: mid scene.
+  // Mobile: fly along the bottom band above progress. Desktop: mid scene.
   const yBase = compact ? 82 : 52;
   const yArc = compact ? 4 : 10;
   const y = yBase + Math.sin(localT * Math.PI) * -yArc;
@@ -239,10 +238,8 @@ function StageCopy({ stage }: { stage: Stage }) {
 export function AboutScrollStory() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [compact, setCompact] = useState(false);
-  const playRaf = useRef<number | null>(null);
 
   useEffect(() => {
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -282,44 +279,6 @@ export function AboutScrollStory() {
       window.removeEventListener("resize", onScroll);
     };
   }, [reduced]);
-
-  const stopPlay = useCallback(() => {
-    setPlaying(false);
-    if (playRaf.current != null) {
-      cancelAnimationFrame(playRaf.current);
-      playRaf.current = null;
-    }
-  }, []);
-
-  const startPlay = useCallback(() => {
-    const el = trackRef.current;
-    if (!el || reduced) return;
-    stopPlay();
-    setPlaying(true);
-
-    const startY = window.scrollY;
-    const rect = el.getBoundingClientRect();
-    const absoluteTop = window.scrollY + rect.top;
-    const endY = absoluteTop + el.offsetHeight - window.innerHeight;
-    const distance = Math.max(0, endY - startY);
-    const duration = 28000;
-    const t0 = performance.now();
-
-    const tick = (now: number) => {
-      const t = clamp((now - t0) / duration);
-      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      window.scrollTo(0, startY + distance * eased);
-      if (t < 1) {
-        playRaf.current = requestAnimationFrame(tick);
-      } else {
-        stopPlay();
-      }
-    };
-
-    playRaf.current = requestAnimationFrame(tick);
-  }, [reduced, stopPlay]);
-
-  useEffect(() => () => stopPlay(), [stopPlay]);
 
   const pose = rocketPose(progress, compact);
   const activeIndex = pose.i;
@@ -420,26 +379,6 @@ export function AboutScrollStory() {
             />
           ))}
         </div>
-
-        {!playing ? (
-          <button
-            type="button"
-            className="about-story-play"
-            onClick={startPlay}
-            aria-label="Play scroll story"
-          >
-            <span aria-hidden="true">▶</span> Play
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="about-story-play is-playing"
-            onClick={stopPlay}
-            aria-label="Stop auto scroll"
-          >
-            Stop
-          </button>
-        )}
       </div>
     </section>
   );

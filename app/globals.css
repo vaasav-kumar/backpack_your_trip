@@ -3104,14 +3104,20 @@ body.has-success-popup {
 }
 
 .pricing-paper-stage {
-  margin: 0 auto 2.25rem;
+  margin: 0 auto 1.5rem;
   max-width: min(100% - 2rem, 56rem);
 }
 
+/* Frame hugs the sheet (~2.3×2.72, width-capped) so cream “dead zones”
+   around the iframe don’t eat half the viewport or block page scroll. */
 .pricing-paper-stage .shader-frame {
+  --paper-frame-ratio: 1.18;
+  --paper-frame-max-h: min(62vh, 620px);
   position: relative;
-  width: 100%;
-  height: min(88vh, 920px);
+  width: min(100%, calc(var(--paper-frame-max-h) / var(--paper-frame-ratio)));
+  aspect-ratio: 1 / var(--paper-frame-ratio);
+  height: auto;
+  margin-inline: auto;
   overflow: hidden;
   background: transparent;
 }
@@ -3120,6 +3126,20 @@ body.has-success-popup {
   position: absolute;
   inset: 0;
   background: transparent !important;
+  /* Vertical pans belong to the page; the sheet still gets pointer hits. */
+  touch-action: pan-y;
+}
+
+@media (max-width: 860px) {
+  .pricing-paper-stage {
+    margin-bottom: 0.85rem;
+    max-width: min(100% - 1rem, 56rem);
+  }
+
+  .pricing-paper-stage .shader-frame {
+    --paper-frame-ratio: 1.12;
+    --paper-frame-max-h: min(52vh, 440px);
+  }
 }
 
 .price-highlight {
@@ -3559,52 +3579,6 @@ body.has-success-popup {
   transform: scaleY(1.35);
 }
 
-.about-story-play {
-  position: absolute;
-  left: clamp(0.85rem, 3vw, 1.5rem);
-  bottom: clamp(0.85rem, 3vw, 1.5rem);
-  z-index: 7;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid rgba(247, 244, 236, 0.35);
-  border-radius: 999px;
-  background: rgba(15, 41, 33, 0.72);
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition:
-    background 0.2s var(--ease),
-    transform 0.2s var(--ease);
-}
-
-.about-story-sticky[data-tone="choice"] .about-story-play,
-.about-story-sticky[data-tone="pack"] .about-story-play {
-  background: rgba(247, 244, 236, 0.85);
-  color: var(--forest);
-  border-color: rgba(23, 61, 50, 0.18);
-}
-
-.about-story-play:hover {
-  background: rgba(15, 41, 33, 0.9);
-  transform: translateY(-1px);
-}
-
-.about-story-sticky[data-tone="choice"] .about-story-play:hover,
-.about-story-sticky[data-tone="pack"] .about-story-play:hover {
-  background: var(--white);
-}
-
-.about-story-play.is-playing {
-  border-color: rgba(248, 144, 8, 0.55);
-}
-
 .about-story--static {
   height: auto;
   padding: clamp(3rem, 8vw, 5.5rem) 0;
@@ -3730,13 +3704,6 @@ body.has-success-popup {
 
   .about-story-progress {
     bottom: 0.85rem;
-  }
-
-  .about-story-play {
-    bottom: 0.7rem;
-    left: 0.75rem;
-    padding: 0.48rem 0.78rem;
-    font-size: 0.72rem;
   }
 
   .about-story-static-card,

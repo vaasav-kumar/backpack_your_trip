@@ -27,7 +27,9 @@
     height: 100%;
     background: transparent;
     overflow: hidden;
-    touch-action: none;
+    /* pan-y lets unused margins hand scroll to the parent page;
+       sheet drag still works via our pointer handlers. */
+    touch-action: pan-y;
     overscroll-behavior: none;
   }
   body {
@@ -28220,6 +28222,7 @@ void sheetPoint(vec2 q, out vec3 P, out vec3 NN){
         velYaw = velPitch = 0;
         prevYaw = dragYaw;
         prevPitch = dragPitch;
+        document.documentElement.style.touchAction = "none";
       }
     });
     window.addEventListener("pointerup", () => {
@@ -28227,10 +28230,69 @@ void sheetPoint(vec2 q, out vec3 P, out vec3 NN){
         dragging = false;
         release = 0.6;
       }
+      document.documentElement.style.touchAction = "";
     });
     window.addEventListener("pointerleave", () => {
       hoverTarget = 0;
     });
+    window.addEventListener("pointercancel", () => {
+      if (dragging) {
+        dragging = false;
+        release = 0.6;
+      }
+      document.documentElement.style.touchAction = "";
+    });
+
+    // Iframe chrome doesn’t scroll the host page — forward pans that miss the sheet.
+    function scrollParent(dx, dy) {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.scrollBy(dx, dy);
+        }
+      } catch (_) {
+        /* cross-origin — ignore */
+      }
+    }
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (dragging || inQuad(e.clientX, e.clientY)) return;
+        scrollParent(e.deltaX, e.deltaY);
+      },
+      { passive: true },
+    );
+    let touchScrollY = null;
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        const t = e.touches[0];
+        if (!t || dragging || inQuad(t.clientX, t.clientY)) {
+          touchScrollY = null;
+          return;
+        }
+        touchScrollY = t.clientY;
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (touchScrollY == null) return;
+        const t = e.touches[0];
+        if (!t) return;
+        const dy = touchScrollY - t.clientY;
+        touchScrollY = t.clientY;
+        if (dy) scrollParent(0, dy);
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      "touchend",
+      () => {
+        touchScrollY = null;
+      },
+      { passive: true },
+    );
 
     /* ======================================================================
    5. RESIZE
@@ -28248,10 +28310,11 @@ void sheetPoint(vec2 q, out vec3 P, out vec3 NN){
         2 * camera.position.z * Math.tan(T.MathUtils.degToRad(camera.fov) / 2);
       const visW = visH * camera.aspect;
       const wCap = Math.min(
-        0.96,
-        0.72 + Math.max(0, 1.45 - camera.aspect) * 0.5,
+        0.98,
+        0.78 + Math.max(0, 1.45 - camera.aspect) * 0.5,
       );
-      group.scale.setScalar(Math.min((visH * 0.9) / SH, (visW * wCap) / SW));
+      // Fill the host frame tightly — blank margins were swallowing scroll.
+      group.scale.setScalar(Math.min((visH * 0.96) / SH, (visW * wCap) / SW));
     }
     window.addEventListener("resize", resize);
 

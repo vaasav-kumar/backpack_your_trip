@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: { absolute: "Plan My Trip | Contact Vacation Planner | BackpackYourTrip" },
+  title: {
+    absolute: "Plan My Trip | Contact Vacation Planner | BackpackYourTrip",
+  },
   description:
     "Start your vacation or trip plan today. Share destination ideas, dates, travellers and budget — BackpackYourTrip will craft your personalised holiday itinerary.",
   keywords:
