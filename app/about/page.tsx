@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutScrollStory } from "@/components/AboutScrollStory";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
@@ -99,7 +100,7 @@ export default function Page() {
         </div>{" "}
       </header>{" "}
       <main id="main">
-        {" "}
+        <AboutScrollStory />
         <section className="section" id="about" aria-labelledby="about-title">
           {" "}
           <div className="container about-grid">
