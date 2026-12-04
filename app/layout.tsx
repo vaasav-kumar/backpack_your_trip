@@ -106,9 +106,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body id="top" suppressHydrationWarning>
         <JsonLd data={organizationJsonLd()} />
         <FirebaseAnalytics />
-        {/* Exposes lib/site.ts to script.js (contact details + enquiry form inbox). */}
+        {/* Exposes lib/site.ts + Web3Forms key to script.js (enquiry form). */}
         <Script id="site-config" strategy="beforeInteractive">
-          {`window.SITE_CONFIG = ${JSON.stringify(SITE)};`}
+          {`window.SITE_CONFIG = ${JSON.stringify({
+            ...SITE,
+            web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "",
+          })};`}
         </Script>
         {children}
         <Script src="/script.js" strategy="afterInteractive" />

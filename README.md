@@ -79,7 +79,12 @@ Next.js static export and builds it with `npm run build`.
 
 ## Form submissions
 
-The enquiry form uses **frontend validation** and a local success state only. Nothing is emailed or stored until you connect a backend or form service (e.g. Formspree, Basin, or your own API). Wire the submit handler in `public/script.js` when ready.
+The enquiry form validates on the client, then emails you via
+[Web3Forms](https://web3forms.com) (`https://api.web3forms.com/submit`).
+
+1. Create an access key at https://web3forms.com (use `backpackyourtrip@gmail.com`).
+2. Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env.local` (see `.env.example`).
+3. Restart `npm run dev` / redeploy so the key is baked into the static build.
 
 ## Sections
 

@@ -168,7 +168,7 @@
     }, true);
   }
 
-  /* Enquiry form — validate, email via FormSubmit, reset + success popup */
+  /* Enquiry form — validate, email via Web3Forms, reset + success popup */
   const form = document.getElementById("enquiry-form");
   const success = document.getElementById("form-success");
   const formStatus = document.getElementById("form-status");
@@ -177,7 +177,7 @@
     : [];
   const submitBtn = form?.querySelector('button[type="submit"]');
   const submitLabel = submitBtn?.textContent || "Let's Plan My Trip";
-  const inbox = config.email || "backpackyourtrip@gmail.com";
+  const accessKey = String(config.web3formsAccessKey || "").trim();
   let lastFocus = null;
 
   const validators = {
@@ -240,11 +240,15 @@
     const data = new FormData(form);
     const fullName = String(data.get("fullName") || "").trim();
     const email = String(data.get("email") || "").trim();
+    const notes = String(data.get("notes") || "").trim();
 
     return {
+      access_key: accessKey,
       name: fullName,
       email,
-      _replyto: email,
+      replyto: email,
+      from_name: "BackpackYourTrip Enquiry",
+      subject: `New trip enquiry from ${fullName}`,
       WhatsApp: String(data.get("whatsapp") || "").trim(),
       "Departure City": String(data.get("departureCity") || "").trim(),
       Destination: String(data.get("destination") || "").trim(),
@@ -252,12 +256,9 @@
       Travellers: String(data.get("travellers") || "").trim(),
       Budget: String(data.get("budget") || "").trim(),
       "Travel Type": String(data.get("travelType") || "").trim(),
-      Notes: String(data.get("notes") || "").trim(),
-      _subject: `New trip enquiry from ${fullName}`,
-      _template: "table",
-      _captcha: "false",
-      _honey: String(data.get("_honey") || ""),
-      _url: window.location.href,
+      message: notes || "(No additional notes)",
+      Page: window.location.href,
+      botcheck: false,
     };
   };
 
@@ -318,29 +319,30 @@
         return;
       }
 
+      if (!accessKey) {
+        setFormStatus(
+          "We couldn't send your enquiry. Please try again or email us directly.",
+          "error"
+        );
+        formStatus?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
       setSubmitting(true);
       setFormStatus("");
 
       try {
-        const response = await fetch(
-          `https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify(buildPayload()),
-          }
-        );
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(buildPayload()),
+        });
 
         const result = await response.json().catch(() => ({}));
-        const ok = String(result.success) === "true";
-        // First-ever submit asks the inbox to activate; FormSubmit keeps those
-        // submissions and delivers them after confirmation.
-        const pendingActivation = /activat/i.test(String(result.message || ""));
-
-        if (!ok && !pendingActivation) {
+        if (!response.ok || !result.success) {
           throw new Error(
             result.message || "We couldn't send your enquiry. Please try again."
           );
