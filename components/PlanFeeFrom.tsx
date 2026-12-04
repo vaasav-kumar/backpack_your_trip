@@ -11,7 +11,7 @@ type PlanFeeFromProps = {
 };
 
 /**
- * Renders "Plan fee from ₹5,000" or "Plan fee from $65" based on viewer timezone/locale.
+ * Renders "Plan fee from ₹4,999" or "Plan fee from $65" based on viewer timezone/locale.
  * Defaults to INR for SSR, then hydrates to the locale-aware amount.
  */
 export function PlanFeeFrom({

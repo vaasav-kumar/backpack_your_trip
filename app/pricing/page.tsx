@@ -5,9 +5,9 @@ import { ThreeDPaper } from "@/components/ThreeDPaper";
 
 export const metadata: Metadata = {
   title:
-    { absolute: "Trip Planning Pricing | Vacation Planner Fees from ₹5,000 | BackpackYourTrip" },
+    { absolute: "Trip Planning Pricing | Vacation Planner Fees from ₹4,999 | BackpackYourTrip" },
   description:
-    "Affordable vacation and trip planning fees from ₹5,000. Free consultation and first call. Pay for a personalised holiday plan — not a costly tour package.",
+    "Affordable vacation and trip planning fees from ₹4,999. Free consultation and first call. Pay for a personalised holiday plan — not a costly tour package.",
   keywords:
     "vacation planner, trip planner, travel planner, holiday planner, custom itinerary, personalised travel planning, trip planning service, vacation itinerary, travel itinerary planner, backpack your trip, BackpackYourTrip, travel planner cost, itinerary planning fees, affordable vacation planner, trip planning price India",
   authors: [
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://backpackyourtrip.com/pricing",
     title:
-      "Trip Planning Pricing | Vacation Planner Fees from ₹5,000 | BackpackYourTrip",
+      "Trip Planning Pricing | Vacation Planner Fees from ₹4,999 | BackpackYourTrip",
     description:
-      "Affordable vacation and trip planning fees from ₹5,000. Free consultation and first call. Pay for a personalised holiday plan — not a costly tour package.",
+      "Affordable vacation and trip planning fees from ₹4,999. Free consultation and first call. Pay for a personalised holiday plan — not a costly tour package.",
     images: [
       {
         url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Trip Planning Pricing | Vacation Planner Fees from ₹5,000 | BackpackYourTrip",
+      "Trip Planning Pricing | Vacation Planner Fees from ₹4,999 | BackpackYourTrip",
     description:
-      "Affordable vacation and trip planning fees from ₹5,000. Free consultation and first call. Pay for a personalised holiday plan — not a costly tour package.",
+      "Affordable vacation and trip planning fees from ₹4,999. Free consultation and first call. Pay for a personalised holiday plan — not a costly tour package.",
     images: [
       {
         url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",

@@ -124,8 +124,8 @@ export function organizationJsonLd() {
         offers: {
           "@type": "Offer",
           priceCurrency: "INR",
-          price: "5000",
-          description: "Travel planning fees from ₹5,000",
+          price: "4999",
+          description: "Travel planning fees from ₹4,999",
           url: absoluteUrl("/pricing"),
         },
       },
